@@ -1,0 +1,23 @@
+<!-- Actividad 2.1 - Aplicación de Ciudades con Angular 20 Standalone -->
+<div class="container">
+  <h1>{{ title() }}</h1>
+  
+  <!-- @if: Muestra H2 solo si hay más de 5 ciudades en el arreglo -->
+  @if (cantidadCiudades() > 5) {
+    <h2>Tengo más de 5 elementos</h2>
+  }
+  
+  <!-- [ngStyle]: Aplica color dinámico basado en la cantidad de ciudades -->
+  <h5 [ngStyle]="{ color: getColorCantidad() }">
+    Cantidad total de elementos: {{ cantidadCiudades() }}
+  </h5>
+  
+  <!-- @for: Itera sobre el arreglo "ciudades" y muestra cada elemento -->
+  @for (ciudad of ciudades; track ciudad.ciudad) {
+    <p>
+      País: {{ ciudad.pais }} — Ciudad: {{ ciudad.ciudad }} — Habitantes: {{ ciudad.habitantes }}
+    </p>
+  }
+  </div>
+
+<router-outlet />

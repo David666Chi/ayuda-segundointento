@@ -1,0 +1,319 @@
+/* ========================================
+   ACTIVIDAD 2.1 - ESTILOS PROFESIONALES
+   Angular 20 Standalone - Material Design
+   ======================================== */
+
+/* Variables CSS para consistencia de diseño */
+:root {
+  /* Colores principales - Paleta Material Design */
+  --primary-color: #1976d2;
+  --primary-light: #42a5f5;
+  --primary-dark: #1565c0;
+  --secondary-color: #26a69a;
+  --accent-color: #ff7043;
+  
+  /* Colores de texto */
+  --text-primary: #212121;
+  --text-secondary: #757575;
+  --text-hint: #bdbdbd;
+  --text-white: #ffffff;
+  
+  /* Colores de fondo */
+  --background-primary: #fafafa;
+  --background-card: #ffffff;
+  --background-surface: #ffffff;
+  
+  /* Sombras Material Design */
+  --shadow-1: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-2: 0 4px 8px rgba(0, 0, 0, 0.12);
+  --shadow-3: 0 8px 16px rgba(0, 0, 0, 0.15);
+  
+  /* Espaciado consistente */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-xxl: 48px;
+  
+  /* Tipografía */
+  --font-family: 'Roboto', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  
+  /* Border radius */
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+}
+
+/* ========================================
+   RESET Y CONFIGURACIÓN BASE
+   ======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family);
+  background-color: var(--background-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+/* ========================================
+   CONTENEDOR PRINCIPAL
+   ======================================== */
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-xl);
+  background-color: var(--background-surface);
+  min-height: 100vh;
+  box-shadow: var(--shadow-1);
+}
+
+/* ========================================
+   TIPOGRAFÍA Y TÍTULOS
+   ======================================== */
+
+/* Título principal - H1 */
+h1 {
+  color: var(--primary-color);
+  font-size: var(--font-size-3xl);
+  font-weight: 300;
+  text-align: center;
+  margin: 0 0 var(--spacing-xxl) 0;
+  letter-spacing: -0.5px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Título secundario - H2 (condicional) */
+h2 {
+  color: var(--secondary-color);
+  font-size: var(--font-size-2xl);
+  font-weight: 400;
+  text-align: center;
+  margin: var(--spacing-lg) 0;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: linear-gradient(135deg, var(--secondary-color), var(--primary-light));
+  color: var(--text-white);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-2);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto de brillo en H2 */
+h2::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+h2:hover::before {
+  left: 100%;
+}
+
+/* Contador de elementos - H5 */
+h5 {
+  font-size: var(--font-size-lg);
+  font-weight: 500;
+  text-align: center;
+  margin: var(--spacing-lg) 0;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background-color: var(--background-card);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-1);
+  border-left: 4px solid var(--primary-color);
+  transition: all 0.3s ease;
+}
+
+h5:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+}
+
+/* ========================================
+   LISTA DE CIUDADES
+   ======================================== */
+
+/* Contenedor de párrafos de ciudades */
+.container p {
+  background-color: var(--background-card);
+  padding: var(--spacing-lg);
+  margin: 0 0 var(--spacing-md) 0;
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-1);
+  border-left: 4px solid var(--primary-light);
+  transition: all 0.3s ease;
+  font-size: var(--font-size-base);
+  color: var(--text-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto hover en párrafos */
+.container p:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+  border-left-color: var(--primary-color);
+}
+
+/* Efecto de brillo sutil en hover */
+.container p::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(25, 118, 210, 0.1), transparent);
+  transition: left 0.6s;
+}
+
+.container p:hover::before {
+  left: 100%;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+/* Tablets y pantallas medianas */
+@media (max-width: 768px) {
+  .container {
+    padding: var(--spacing-lg);
+    margin: var(--spacing-sm);
+  }
+  
+  h1 {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--spacing-xl);
+  }
+  
+  h2 {
+    font-size: var(--font-size-xl);
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+  
+  h5 {
+    font-size: var(--font-size-base);
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+  
+  .container p {
+    padding: var(--spacing-md);
+    font-size: var(--font-size-sm);
+  }
+}
+
+/* Móviles */
+@media (max-width: 480px) {
+  .container {
+    padding: var(--spacing-md);
+    margin: var(--spacing-xs);
+  }
+  
+  h1 {
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  h2 {
+    font-size: var(--font-size-lg);
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+  
+  h5 {
+    font-size: var(--font-size-sm);
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+  
+  .container p {
+    padding: var(--spacing-sm);
+    font-size: var(--font-size-xs);
+  }
+}
+
+/* ========================================
+   ANIMACIONES Y TRANSICIONES
+   ======================================== */
+
+/* Animación de entrada para elementos */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Aplicar animación a elementos */
+.container > * {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Retraso escalonado para párrafos */
+.container p:nth-child(4) { animation-delay: 0.1s; }
+.container p:nth-child(5) { animation-delay: 0.2s; }
+.container p:nth-child(6) { animation-delay: 0.3s; }
+.container p:nth-child(7) { animation-delay: 0.4s; }
+.container p:nth-child(8) { animation-delay: 0.5s; }
+.container p:nth-child(9) { animation-delay: 0.6s; }
+
+/* ========================================
+   ESTADOS DE COLOR DINÁMICO
+   ======================================== */
+
+/* Color azul para menos de 5 elementos */
+h5[style*="blue"] {
+  border-left-color: #2196f3;
+  color: #1976d2;
+}
+
+/* Color verde para 5 o más elementos */
+h5[style*="green"] {
+  border-left-color: #4caf50;
+  color: #388e3c;
+}
+
+/* ========================================
+   ACCESIBILIDAD
+   ======================================== */
+
+/* Mejorar contraste para lectores de pantalla */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Alto contraste para usuarios con problemas de visión */
+@media (prefers-contrast: high) {
+  :root {
+    --text-primary: #000000;
+    --text-secondary: #333333;
+    --background-primary: #ffffff;
+    --background-card: #ffffff;
+  }
+}
